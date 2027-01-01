@@ -1,5 +1,5 @@
 Name:           ljdict
-Version:        1.1
+Version:        1.2
 Release:        1%{?dist}
 Summary:        Lightweight dictionary
 License:        Unlicense
@@ -41,6 +41,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/net.jegor.ljdi
 %{_datadir}/icons/hicolor/*/apps/net.jegor.ljdict.gtk.png
 
 %changelog
+* Fri Jan 01 2027 Yegor Gluhov <git@jegor.net> - 1.2-1
+- No duplicate application menu on macOS
+
 * Sun Nov 15 2026 Yegor Gluhov <git@jegor.net> - 1.1-1
 - Neutral white background in the light theme
 

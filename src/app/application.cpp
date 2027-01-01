@@ -82,8 +82,11 @@ void Application::installStyle() {
 
 void Application::installMenu() {
     add_action("about", [this] { showAbout(); });
-    add_action("settings", [this] { showSettings(); });
+    // GTK's own application menu on macOS calls app.preferences.
+    add_action("preferences", [this] { showSettings(); });
+#ifndef __APPLE__
     add_action("hide", [] { platform::hideApp(); });
+#endif
     add_action("quit", [this] { quit(); });
     add_action("search", [this] { showWindow(); });
     add_action("close-window", [this] {
@@ -98,8 +101,10 @@ void Application::installMenu() {
         if (window->is_maximized()) window->unmaximize(); else window->maximize();
     });
 
-    set_accel_for_action("app.settings", COMMAND_KEY "comma");
+    set_accel_for_action("app.preferences", COMMAND_KEY "comma");
+#ifndef __APPLE__
     set_accel_for_action("app.hide", COMMAND_KEY "h");
+#endif
     set_accel_for_action("app.quit", COMMAND_KEY "q");
     set_accel_for_action("app.search", COMMAND_KEY "l");
     set_accel_for_action("app.close-window", COMMAND_KEY "w");
@@ -107,12 +112,14 @@ void Application::installMenu() {
 
     auto bar = Gio::Menu::create();
 
+    // macOS gets the application menu from GTK, with Services and Hide Others.
+#ifndef __APPLE__
     auto app = Gio::Menu::create();
     auto appAbout = Gio::Menu::create();
     appAbout->append("About LjDict", "app.about");
     app->append_section(appAbout);
     auto appSettings = Gio::Menu::create();
-    appSettings->append("Settings…", "app.settings");
+    appSettings->append("Settings…", "app.preferences");
     app->append_section(appSettings);
     auto appHide = Gio::Menu::create();
     appHide->append("Hide LjDict", "app.hide");
@@ -121,6 +128,7 @@ void Application::installMenu() {
     appQuit->append("Quit LjDict", "app.quit");
     app->append_section(appQuit);
     bar->append_submenu("LjDict", app);
+#endif
 
     auto edit = Gio::Menu::create();
     edit->append("Search", "app.search");

@@ -66,7 +66,7 @@ Letters with no Unicode decomposition are listed in `overrideFor`. `й` folds to
 
 **Dark mode.** GTK does not follow the macOS appearance, so `followSystemAppearance` copies it on window activation. A change made while the app is active shows up at the next activation. Set the color scheme through the typed `property_gtk_interface_color_scheme()`: `set_property` with the C enum logs a GObject critical.
 
-**Menu shortcuts.** GTK's `<Primary>` is Control on macOS too, so accelerators use `COMMAND_KEY`, which is `<Meta>` there.
+**Menu shortcuts.** GTK's `<Primary>` is Control on macOS too, so accelerators use `COMMAND_KEY`, which is `<Meta>` there. GTK builds the macOS application menu itself (About, Preferences, Services, Hide, Quit) and calls `app.about`, `app.preferences` and `app.quit`, so the app's own LjDict submenu and `app.hide` exist only on Linux.
 
 **Hot key.** Carbon `RegisterEventHotKey`, because it needs no Accessibility permission, and key codes are physical. Recording uses an `NSEvent` local monitor rather than GDK, because Carbon needs macOS key codes and Command combinations would otherwise reach the menu first. The hot key is unregistered while recording.
 
